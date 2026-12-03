@@ -1,6 +1,6 @@
-# Portfolio – Lounes ALI GUECHI
+# Portfolio – Lounes ALI GUECHI (étudiant en BTS SIO option SLAM 1ère année)
 
-Portfolio interactif d'étudiant en BTS SIO option SLAM (1re année). Je recherche un stage de 5 semaines en développement, du 31 mai au 3 juillet 2027.
+Portfolio interactif. Je recherche un stage de 5 semaines en développement, du 31 mai au 3 juillet 2027.
 
 **Voir le site : https://lienu-fr.github.io/portfolio/**
 
