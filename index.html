@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lounes Ali Guechi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Yellowtail&family=Inter:wght@400;600;800&family=Carlito:wght@400;700&display=swap">
+<style>
+/* VOICE occasion : néon, soleil couchant, chaleur ; le CV se lit sans rien apprendre à jouer
+   IDEA une balade en décapotable sur le boulevard d'une ville côtière inventée (Palmera Bay) ; chaque bâtiment art déco = une partie du CV
+   PICTURE la scène de bord de mer peinte en canvas : soleil rayé, skyline, façades néon, palmiers, voiture qui roule au défilement
+   COLOUR nuit violette #1b1030, rose néon #ff4fa3, orange #ff9a3c, turquoise #19d3c5, crème #fff3e0
+   TYPE Bungee (titres) + Yellowtail (enseignes) + Inter (texte)
+   LAYOUT scène plein écran épinglée ; carte de lieu en haut à gauche (pleine largeur sur téléphone) ; puis bon de recrutement et pied de page */
+:root{color-scheme:dark;--night:#1b1030;--pink:#ff4fa3;--orange:#ff9a3c;--teal:#19d3c5;--cream:#fff3e0;--ink:#170c26;--panel:rgba(23,12,38,.84)}
+*{box-sizing:border-box;min-width:0}
+html:not([lang=en]) .en,html[lang=en] .fr{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:2px solid var(--cream);background:var(--pink);color:var(--ink);font:400 15px Bungee,sans-serif;box-shadow:0 0 18px rgba(255,79,163,.5);text-decoration:none;transition:transform .12s}
+.b:hover{transform:translateY(-2px)}
+.b.alt{background:rgba(23,12,38,.5);color:var(--cream);box-shadow:none}
+.b.teal{background:var(--teal);box-shadow:0 0 18px rgba(25,211,197,.45)}
+/* barre flottante */
+.bar{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:30;display:flex;gap:6px}
+.hb{min-height:40px;padding:0 12px;border:1px solid var(--cream);background:var(--panel);color:var(--cream);font:400 12px Bungee,sans-serif}
+.hb.on{background:var(--teal);color:var(--ink)}
+/* balade */
+#ride{position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+#sc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card{position:absolute;left:max(4vw,16px);top:max(64px,9svh);width:min(460px,calc(100% - 32px));max-height:52svh;overflow-y:auto;background:var(--panel);border:2px solid var(--pink);box-shadow:0 0 30px rgba(255,79,163,.35);padding:16px 20px 16px;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
+.card.on{opacity:1;transform:none;pointer-events:auto}
+.card .pl{font:400 28px/1 Yellowtail,cursive;color:#ffd0e6;text-shadow:0 0 12px #ff4fa3}
+.card h2{font:400 clamp(22px,3vw,28px)/1.1 Bungee,sans-serif;margin:6px 0 10px;color:var(--orange)}
+.card .it{margin:0 0 10px;font-size:16px}
+.card .it b{display:block}
+.card .it i{display:block;font-style:normal;color:#cdb8e6;font-size:14px}
+.intro{position:absolute;left:max(5vw,18px);right:max(5vw,18px);top:max(70px,11svh);transition:opacity .4s,transform .4s}
+.intro.off{opacity:0;transform:translateY(-20px);pointer-events:none}
+.neon{font:400 clamp(32px,5vw,58px)/1 Yellowtail,cursive;color:#ffd0e6;text-shadow:0 0 6px #ff4fa3,0 0 18px #ff4fa3,0 0 38px #ff4fa3}
+.name{font:400 clamp(40px,8vw,104px)/.95 Bungee,sans-serif;margin:8px 0 0;background:linear-gradient(180deg,#fff3e0 10%,#ffb15c 55%,#ff4fa3 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(23,12,38,.45))}
+.lede{font-size:clamp(17px,2vw,21px);max-width:40ch;margin:12px 0 0;text-shadow:0 2px 8px rgba(23,12,38,.7)}
+.lede b{color:var(--ink);background:var(--teal);padding:0 6px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stops{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:0 10px}
+.stops button{min-height:36px;padding:0 10px;border:1px solid rgba(255,243,224,.6);background:rgba(23,12,38,.7);color:var(--cream);font-size:13px;font-weight:600}
+.stops button.on{background:var(--pink);color:var(--ink);border-color:var(--pink)}
+.hint{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);font:400 13px Bungee,sans-serif;color:var(--cream);text-shadow:0 0 10px #ff4fa3;animation:bob 1.6s ease-in-out infinite;transition:opacity .3s;white-space:nowrap}
+.hint.off{opacity:0}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+/* recrue */
+.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+#contact{background:linear-gradient(180deg,#1b1030,#2b1748)}
+.lead{max-width:60ch;margin:14px 0 0;font-size:18px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.cc{background:#120a20;border:2px solid #8c74b0;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.cc .k{font:400 13px Bungee,sans-serif;color:var(--pink)}
+.cc b,.cc a{font-size:18px;overflow-wrap:anywhere}
+.cc .act{margin-top:6px}
+.foot2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:20px max(5vw,18px);background:#120a20;color:#cdb8e6;font-size:14px}
+#contact h2{font:400 clamp(30px,5vw,48px)/1.05 Bungee,sans-serif;margin:0;color:var(--orange)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin-top:24px;align-items:start}
+.form label,.form legend{display:block;font-weight:600;margin:0 0 6px}
+.form fieldset{border:0;margin:0;padding:0}
+.form>div,.form>fieldset{margin-bottom:16px}
+.form input[type=text],.form select{width:100%;min-height:48px;background:#120a20;border:2px solid #8c74b0;color:var(--cream);font:16px Inter;padding:0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400;border:1px solid #8c74b0;padding:6px 10px;min-height:42px;cursor:pointer}
+.opts input{accent-color:var(--pink);width:18px;height:18px}
+.ticket{background:#120a20;border:2px solid var(--pink);box-shadow:0 0 30px rgba(255,79,163,.3);padding:20px}
+.ticket .big{font:400 clamp(26px,4vw,40px)/1 Bungee,sans-serif;background:linear-gradient(180deg,#fff3e0,#ffb15c,#ff4fa3);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.mail{font:13px/1.5 ui-monospace,Menlo,monospace;background:#1b1030;border:1px solid #8c74b0;padding:10px;white-space:pre-wrap;margin:12px 0;max-height:200px;overflow-y:auto}
+.act{display:flex;flex-wrap:wrap;gap:10px}
+.ok{color:var(--teal);font-weight:600;min-height:24px;margin:10px 0 0}
+footer{background:#120a20}
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+.foot h3{font:400 24px Yellowtail,cursive;color:#ffd0e6;text-shadow:0 0 10px #ff4fa3;margin:0 0 8px}
+.foot p{color:#cdb8e6;font-size:15px;margin:0}
+.links{display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+/* CV classique */
+#classic{position:fixed;inset:0;z-index:50;background:#2a1844;overflow-y:auto;padding:76px 16px 40px;display:none}
+#classic.on{display:block}
+.clbar{position:fixed;top:0;left:0;right:0;padding:12px 16px;background:#2a1844;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.phint{font-size:14px;color:#cdb8e6;max-width:46ch}
+.cvx{width:min(794px,100%);margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);background:#fff;color:#1a1a1a;font:14px/1.38 Carlito,Calibri,'Segoe UI',Arial,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.5);min-height:1123px}
+.cvx aside{background:#f2f2f2;padding:56px 14px 30px 18px;margin-top:64px}
+.cvx main{padding:56px 40px 30px 22px}
+.cvx h1{font:700 30px/1.1 Carlito,Calibri,Arial,sans-serif;margin:24px 0 14px;color:#1a1a1a}
+.cvx .tag{font-weight:700}
+.cvx h2{font:700 19px Carlito,Calibri,Arial,sans-serif;margin:20px 0 8px;color:#1a1a1a;text-transform:none;letter-spacing:0;border:0;padding:0}
+.cvx h3{font:700 16px Carlito,Calibri,Arial,sans-serif;margin:24px 0 6px;color:#1a1a1a}
+.cvx aside h3:first-child{margin-top:0}
+.cvx p{margin:0 0 10px;max-width:none}
+.cvx ul{margin:0;padding-left:16px}
+.cvx li{margin:0 0 2px}
+.cvx a{color:#1f5fbf;overflow-wrap:anywhere}
+@media(max-width:640px){.cvx{grid-template-columns:minmax(0,1fr);min-height:0}.cvx aside{order:2;margin-top:0;padding:24px 20px}.cvx main{padding:24px 20px}.cvx h1{margin-top:0}}
+@media print{
+@page{size:A4;margin:0}
+html,body{background:#fff!important;overflow:visible!important;height:auto!important}
+body>*:not(#classic){display:none!important}
+#classic{display:block!important;position:static!important;padding:0!important;background:#fff!important;overflow:visible!important}
+#classic .clbar{display:none!important}
+.cvx{width:210mm;min-height:0;height:296mm;box-shadow:none;margin:0;overflow:hidden;grid-template-columns:200px minmax(0,1fr)}
+.cvx aside{order:0;margin-top:64px;padding:56px 14px 30px 18px}
+.cvx main{padding:56px 40px 30px 22px}
+.cvx a{color:#1a1a1a;text-decoration:none}
+}
+
+.cvp{width:min(794px,100%);margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);background:#fff;color:#1b1b1b;font:14px/1.42 Inter,Arial,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.cvp aside{background:#2a1a0f;color:#f3ead8;padding:40px 22px 34px 28px}
+.cvp main{padding:40px 38px 34px 32px}
+.cvp h1{font-size:31px;line-height:1.05;margin:0 0 10px;font-weight:600}
+.cvp h1 b{font-weight:800}
+.cvp .sub{font-size:15px;font-weight:600;color:#a3271a;margin:0 0 12px}
+.cvp h2{font-size:13.5px;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid #a3271a;font-weight:700}
+.cvp aside h2{border-color:#e0a15a;color:#fff;margin-top:20px}
+.cvp aside h2:first-child{margin-top:0}
+.cvp aside ul{list-style:none;padding:0;margin:0}
+.cvp aside li{margin:0 0 7px;font-size:13.5px}
+.cvp aside li b{display:block;color:#fff}
+.cvp aside .c{color:#e6dac2;font-size:13.5px;overflow-wrap:anywhere}
+.cvp p{margin:0 0 8px}
+.cvp .it{margin:0 0 11px}
+.cvp .it .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;font-weight:700}
+.cvp .it .h span{font-weight:500;color:#555;white-space:nowrap}
+.cvp .it .w{color:#555;font-size:13px}
+.cvp .cbx{background:#f5ecdd;border-left:4px solid #a3271a;padding:9px 12px;margin:0 0 10px}
+.radio{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:25;width:min(480px,calc(100vw - 24px));background:var(--panel);border:1px solid rgba(255,255,255,.25);padding:5px 12px;font-size:14px;overflow:hidden;white-space:nowrap;display:none}
+.radio.on{display:block}
+.radio b{font-family:Bungee,sans-serif;font-weight:400;color:var(--pink);margin-right:10px}
+.radio span{display:inline-block;animation:mq 16s linear infinite}
+@keyframes mq{from{transform:translateX(60%)}to{transform:translateX(-100%)}}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.card{left:12px;right:12px;width:auto;top:60px;max-height:44svh}.stops button{font-size:12px;padding:0 8px;min-height:34px}}
+@media(max-width:640px){.cvp{grid-template-columns:minmax(0,1fr)}.cvp aside{order:2;padding:26px 20px}.cvp main{padding:26px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint,.radio span{animation:none}.card,.intro{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="hb" id="radioBtn" type="button">Radio</button>
+  <button class="hb" id="cvBtn" type="button"><span class="fr">CV classique</span><span class="en">Classic CV</span></button>
+  <button class="hb" id="langBtn" type="button"><span class="fr">EN</span><span class="en">FR</span></button>
+</div>
+<div class="radio" id="radio"><b id="radioN"></b><span id="radioT"></span></div>
+
+<section id="ride" aria-label="Portfolio">
+  <div class="pin">
+    <canvas id="sc" aria-hidden="true"></canvas>
+    <div class="intro" id="intro">
+            <h1 class="name">Lounes<br>ALI GUECHI</h1>
+      <p class="lede fr">Étudiant en BTS SIO, je me forme au développement d'applications. Je recherche un stage de 5 semaines, <b>du 31 mai au 3 juillet 2027</b>.</p>
+      <p class="lede en">BTS SIO student training in application development. I am looking for a 5-week internship, <b>from 31 May to 3 July 2027</b>.</p>
+      <div class="row">
+        <button class="b" id="goBtn" type="button"><span class="fr">Découvrir mon parcours</span><span class="en">See my background</span></button>
+        <button class="b alt" id="cvBtn2" type="button"><span class="fr">CV classique</span><span class="en">Classic CV</span></button>
+      </div>
+    </div>
+    <div class="card" id="card" aria-live="polite"></div>
+    <div class="hint" id="hint"><span class="fr">Faites défiler ↓</span><span class="en">Scroll down ↓</span></div>
+    <nav class="stops" id="stops" aria-label="Arrêts"></nav>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <h2><span class="fr">Contact</span><span class="en">Contact</span></h2>
+    <p class="lead fr">Je recherche un stage de 5 semaines en développement, du 31 mai au 3 juillet 2027, à Lyon, Grenoble, Vienne ou Saint-Étienne.</p>
+    <p class="lead en">I am looking for a 5-week software development internship, from 31 May to 3 July 2027, in Lyon, Grenoble, Vienne or Saint-Étienne.</p>
+    <div class="cgrid">
+      <div class="cc"><span class="k">E-mail</span><b>lounesaliguechi1@gmail.com</b><div class="act"><a class="b" href="mailto:lounesaliguechi1@gmail.com?subject=Stage%20BTS%20SIO%202027"><span class="fr">Écrire</span><span class="en">Write</span></a><button class="b alt" id="copy" type="button"><span class="fr">Copier</span><span class="en">Copy</span></button></div></div>
+      <div class="cc"><span class="k"><span class="fr">Téléphone</span><span class="en">Phone</span></span><b class="fr">06 14 64 87 08</b><b class="en">+33 6 14 64 87 08</b></div>
+      <div class="cc"><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/lounes-ali-guechi-9b851a399/">linkedin.com/in/lounes-ali-guechi-9b851a399</a></div>
+      <div class="cc"><span class="k">GitHub</span><a href="https://github.com/lienu-fr">github.com/lienu-fr</a></div>
+    </div>
+    <p class="ok" id="ok" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer class="foot2"><span>Lounes ALI GUECHI</span><span class="fr">Portfolio · BTS SIO 2026-2028</span><span class="en">Portfolio · BTS SIO 2026-2028</span></footer>
+
+<div id="classic" role="dialog" aria-modal="true" aria-label="CV">
+  <div class="clbar"><button class="b" id="clClose" type="button"><span class="fr">Retour au portfolio</span><span class="en">Back to the portfolio</span></button><button class="b teal" id="printBtn" type="button"><span class="fr">Imprimer</span><span class="en">Print</span></button><span class="phint" id="phint" aria-live="polite"></span></div>
+  <div class="cvx fr"><aside>
+<h3>Contact</h3>
+<p>Pont-Évêque (38)<br>(+33) 6 14 64 87 08<br><a href="mailto:lounesaliguechi1@gmail.com">lounesaliguechi1@gmail.com</a><br><a href="https://github.com/lienu-fr">github.com/lienu-fr</a><br><a href="https://www.linkedin.com/in/lounes-ali-guechi-9b851a399/">linkedin.com/in/lounes-ali-guechi-9b851a399</a><br><b>Mobilité :</b><br>Lyon, Grenoble, Vienne, Saint-Étienne</p>
+<h3>Compétences</h3>
+<ul><li><b>Programmation :</b> C# : programmes console publiés sur GitHub. Python et MicroPython, notions de C++</li><li><b>Web :</b> HTML, CSS</li><li><b>Outils :</b> Visual Studio, Git et GitHub, Godot Engine, suite bureautique</li><li><b>Électronique :</b> ESP32-S2, commande PWM de moteurs</li></ul>
+<h3>Qualités</h3>
+<p>Créativité, goût pour la technique, esprit d'équipe, rigueur, ponctualité</p>
+<h3>Langues</h3>
+<ul><li><b>Français :</b> langue maternelle</li><li><b>Anglais :</b> niveau B2, lecture de documentation technique</li><li><b>Italien :</b> niveau B1</li></ul>
+<h3>Centres d’intérêt</h3>
+<p>Création de jeux-vidéo, robotique, nouvelles technologies</p>
+</aside>
+<main>
+<h1>Lounes ALI GUECHI</h1>
+<p class="tag">Étudiant en BTS SIO option SLAM 1re année, en recherche d'un stage de 5 semaines en développement, du 31 mai au 3 juillet 2027</p>
+<p>Je me destine au développement d'applications. J'apprends la programmation en cours et sur mon temps libre, avec des exercices quotidiens et des projets personnels (jeu vidéo, robotique). Je souhaite découvrir le métier de développeur au sein d'une équipe et contribuer à de vraies missions.</p>
+<h2>Formation</h2>
+<p><b>BTS SIO (Services Informatiques aux Organisations), 1re année</b> · Lycée Ella Fitzgerald, Saint-Romain-en-Gal · 2026-2028<br>Programmation en C#, développement web (HTML, CSS, puis JavaScript et PHP), bases de données et SQL, cybersécurité.</p>
+<p><b>Baccalauréat technologique STI2D, spécialité SIN, mention Assez Bien</b> · Lycée Galilée, Vienne · 2026</p>
+<h2>Projets</h2>
+<p><b>Robot de reconnaissance radiocommandé (2025-2026)</b> : Projet de baccalauréat STI2D, en équipe. Chargé de la programmation : cartes ESP32-S2 en MicroPython, commande PWM des moteurs, communication radio entre deux cartes, et programme de simulation 2D pour valider la logique de comportement du robot. Participation au câblage et à la mécanique. Projet présenté au Grand Oral.</p>
+<p><b>Jeu vidéo 3D (depuis 2026)</b> : Projet personnel sous Godot Engine. Jeu de tir à la troisième personne au style cartoon : déplacement du personnage, système de tir et cinématiques.</p>
+<p><b>Programmes en C# (depuis novembre 2026)</b> : Entraînement personnel. Exercices réguliers sur Exercism et petits programmes console, publiés sur GitHub.</p>
+<h2>Expérience</h2>
+<p><b>Stage d'observation, laboratoire d'analyses environnementales</b> · Saint-Quentin-Fallavier · juin 2024<br>Découverte du support informatique de l'entreprise : système de tickets, vérification des postes, fonctionnement d'une salle serveur, gestion du matériel. Participation à la préparation des analyses dans le respect strict des protocoles.</p>
+</main></div>
+  <div class="cvx en"><aside>
+<h3>Contact</h3>
+<p>Pont-Évêque (38), France<br>(+33) 6 14 64 87 08<br><a href="mailto:lounesaliguechi1@gmail.com">lounesaliguechi1@gmail.com</a><br><a href="https://github.com/lienu-fr">github.com/lienu-fr</a><br><a href="https://www.linkedin.com/in/lounes-ali-guechi-9b851a399/">linkedin.com/in/lounes-ali-guechi-9b851a399</a><br><b>Mobility:</b><br>Lyon, Grenoble, Vienne, Saint-Étienne</p>
+<h3>Skills</h3>
+<ul><li><b>Programming:</b> C#: console programs published on GitHub. Python and MicroPython, basic C++</li><li><b>Web:</b> HTML, CSS</li><li><b>Tools:</b> Visual Studio, Git and GitHub, Godot Engine, office suite</li><li><b>Electronics:</b> ESP32-S2, PWM motor control</li></ul>
+<h3>Qualities</h3>
+<p>Creativity, passion for technical work, teamwork, rigour, punctuality</p>
+<h3>Languages</h3>
+<ul><li><b>French:</b> native</li><li><b>English:</b> B2, reads technical documentation</li><li><b>Italian:</b> B1</li></ul>
+<h3>Interests</h3>
+<p>Game development, robotics, new technologies</p>
+</aside>
+<main>
+<h1>Lounes ALI GUECHI</h1>
+<p class="tag">First-year BTS SIO student, SLAM option (software development), looking for a 5-week software development internship, from 31 May to 3 July 2027</p>
+<p>I am aiming at application development. I learn programming in class and in my free time, through daily exercises and personal projects (video games, robotics). I want to discover the developer's job within a team and contribute to real tasks.</p>
+<h2>Education</h2>
+<p><b>BTS SIO (IT Services for Organisations, two-year degree), year 1</b> · Lycée Ella Fitzgerald, Saint-Romain-en-Gal · 2026-2028<br>C# programming, web development (HTML, CSS, then JavaScript and PHP), databases and SQL, cybersecurity.</p>
+<p><b>Baccalauréat STI2D (technology), Digital Information Systems specialty, with honours</b> · Lycée Galilée, Vienne · 2026</p>
+<h2>Projects</h2>
+<p><b>Radio-controlled reconnaissance robot (2025-2026)</b>: Baccalauréat STI2D team project. In charge of programming: ESP32-S2 boards in MicroPython, PWM motor control, radio link between two boards, and a 2D simulation program to validate the robot's behaviour logic. Also took part in wiring and mechanics. Presented at the Grand Oral, the final oral exam.</p>
+<p><b>3D video game (since 2026)</b>: Personal project with Godot Engine. Cartoon-style third-person shooter: character movement, shooting system and cutscenes.</p>
+<p><b>C# programs (since November 2026)</b>: Personal training. Regular exercises on Exercism and small console programs, published on GitHub.</p>
+<h2>Experience</h2>
+<p><b>Observation internship, environmental testing laboratory</b> · Saint-Quentin-Fallavier · June 2024<br>Discovered the company's IT support: ticketing system, workstation checks, how a server room works, equipment management. Helped prepare analyses following strict protocols.</p>
+</main></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EMAIL='lounesaliguechi1@gmail.com';
+let LANG='fr';try{if(localStorage.getItem('lounes-lang')==='en')LANG='en'}catch(e){}
+const L=(fr,en)=>LANG==='en'?en:fr;
+
+/* ---------- Arrêts ---------- */
+const STOP=[
+ {k:'intro',sign:['',''],col:'#ff8fb1',lab:['Départ','Start']},
+ {k:'formation',sign:['Campus','Campus'],col:'#c9b3ff',lab:['Formation','Education'],pl:['Le campus','The campus'],h:['Formation','Education'],
+  fr:`<div class="it"><b>BTS SIO option SLAM, 1re année</b><i>Lycée Ella Fitzgerald, Saint-Romain-en-Gal · 2026-2028</i>Services Informatiques aux Organisations, option développement. Programmation en C#, développement web (HTML, CSS, puis JavaScript et PHP), bases de données et SQL, cybersécurité.</div><div class="it"><b>Bac STI2D spécialité SIN, mention Assez Bien</b><i>Lycée Galilée, Vienne · 2026</i></div>`,
+  en:`<div class="it"><b>BTS SIO, SLAM option, year 1</b><i>Lycée Ella Fitzgerald, Saint-Romain-en-Gal · 2026-2028</i>A two-year French IT degree, software development option: C# programming, web development (HTML, CSS, then JavaScript and PHP), databases and SQL, cybersecurity.</div><div class="it"><b>Baccalauréat STI2D, Digital Information Systems, with honours</b><i>Lycée Galilée, Vienne · 2026</i></div>`},
+ {k:'robot',sign:['Garage','Garage'],col:'#ffd59e',lab:['Robot','Robot'],pl:['Le garage robotique','The robotics garage'],h:['Le robot','The robot'],
+  fr:`<div class="it"><b>Robot de reconnaissance radiocommandé</b><i>Projet de bac STI2D, en équipe · 2025-2026</i>Chargé de la programmation : cartes ESP32-S2 en MicroPython, commande PWM des moteurs, communication radio entre deux cartes, et programme de simulation 2D pour valider la logique de comportement du robot. Participation au câblage et à la mécanique. Projet présenté au Grand Oral.</div>`,
+  en:`<div class="it"><b>Radio-controlled reconnaissance robot</b><i>Baccalauréat team project · 2025-2026</i>In charge of programming: ESP32-S2 boards in MicroPython, PWM motor control, radio link between two boards, and a 2D simulation program to validate the robot's behaviour logic. Also took part in wiring and mechanics. Presented at the Grand Oral, the final oral exam.</div>`},
+ {k:'jeu',sign:['Arcade','Arcade'],col:'#ff8fb1',lab:['Jeu vidéo','Video game'],pl:["L'arcade",'The arcade'],h:['Le jeu vidéo','The video game'],
+  fr:`<div class="it"><b>Jeu vidéo 3D sous Godot Engine</b><i>Projet personnel · depuis 2026</i>Jeu de tir à la troisième personne au style cartoon : déplacement du personnage, système de tir et cinématiques.</div>`,
+  en:`<div class="it"><b>3D video game with Godot Engine</b><i>Personal project · since 2026</i>Cartoon-style third-person shooter: character movement, shooting system and cutscenes.</div>`},
+ {k:'code',sign:['Code Café','Code Café'],col:'#9ff0e1',lab:['Compétences','Skills'],pl:['Le code café','The code café'],h:['Compétences','Skills'],
+  fr:`<div class="it"><b>Programmation</b>C# : programmes console publiés sur GitHub (exercices réguliers sur Exercism depuis nov. 2026). Python et MicroPython, notions de C++.</div><div class="it"><b>Web</b>HTML, CSS</div><div class="it"><b>Outils</b>Visual Studio, Git et GitHub, Godot Engine, suite bureautique</div><div class="it"><b>Électronique</b>ESP32-S2, commande PWM de moteurs</div>`,
+  en:`<div class="it"><b>Programming</b>C#: console programs published on GitHub (regular Exercism exercises since Nov. 2026). Python and MicroPython, basic C++.</div><div class="it"><b>Web</b>HTML, CSS</div><div class="it"><b>Tools</b>Visual Studio, Git and GitHub, Godot Engine, office suite</div><div class="it"><b>Electronics</b>ESP32-S2, PWM motor control</div>`},
+ {k:'labo',sign:['Labo','Lab'],col:'#8fe3ff',lab:['Expérience','Experience'],pl:['Le labo','The lab'],h:['Expérience','Experience'],
+  fr:`<div class="it"><b>Stage d'observation, laboratoire d'analyses environnementales</b><i>Saint-Quentin-Fallavier · juin 2024</i>Découverte du support informatique de l'entreprise : système de tickets, vérification des postes, fonctionnement d'une salle serveur, gestion du matériel. Participation à la préparation des analyses dans le respect strict des protocoles.</div>`,
+  en:`<div class="it"><b>Observation internship, environmental testing laboratory</b><i>Saint-Quentin-Fallavier · June 2024</i>Discovered the company's IT support: ticketing system, workstation checks, how a server room works, equipment management. Helped prepare analyses following strict protocols.</div>`},
+ {k:'plage',sign:['Beach Club','Beach Club'],col:'#ffe28a',lab:['Qualités','Qualities'],pl:['Le beach club','The beach club'],h:['Qualités et langues','Qualities and languages'],
+  fr:`<div class="it"><b>Créativité</b>Projets personnels de jeu vidéo et de robotique.</div><div class="it"><b>Goût pour la technique</b>Responsable de la programmation du robot de bac.</div><div class="it"><b>Esprit d'équipe</b>Soutien à l'équipe sur le câblage et la mécanique.</div><div class="it"><b>Rigueur et ponctualité</b>Respect de protocoles stricts en laboratoire.</div><div class="it"><b>Langues</b>Français : langue maternelle. Anglais : B2 (lecture de documentation technique). Italien : B1.</div><div class="it"><b>Centres d'intérêt</b>Création de jeux vidéo, robotique, nouvelles technologies.</div>`,
+  en:`<div class="it"><b>Creativity</b>Personal game and robotics projects.</div><div class="it"><b>Passion for technical work</b>In charge of programming the baccalauréat robot.</div><div class="it"><b>Teamwork</b>Supported the team on wiring and mechanics.</div><div class="it"><b>Rigour and punctuality</b>Followed strict laboratory protocols.</div><div class="it"><b>Languages</b>French: native. English: B2 (reads technical documentation). Italian: B1.</div><div class="it"><b>Interests</b>Game development, robotics, new technologies.</div>`},
+ {k:'hq',sign:['Contact','Contact'],col:'#fff0d6',lab:['Contact','Contact'],pl:['Dernier arrêt','Last stop'],h:['Merci de votre visite','Thank you for visiting'],
+  fr:`<p>Merci d'avoir pris le temps de découvrir mon parcours. Je suis disponible pour un stage de 5 semaines, du 31 mai au 3 juillet 2027, à Lyon, Grenoble, Vienne ou Saint-Étienne.</p><div class="row"><a class="b" href="#contact">Me contacter</a></div>`,
+  en:`<p>Thank you for taking the time to look at my background. I am available for a 5-week internship, 31 May to 3 July 2027, in Lyon, Grenoble, Vienne or Saint-Étienne.</p><div class="row"><a class="b" href="#contact">Contact me</a></div>`}];
+const N=STOP.length;
+
+/* ---------- Scène ---------- */
+const sc=$('sc'),ctx=sc.getContext('2d');
+let W=0,H=0,DPR=1,D=800,CX=300;
+const resize=()=>{DPR=Math.min(2,devicePixelRatio||1);W=sc.clientWidth;H=sc.clientHeight;sc.width=Math.round(W*DPR);sc.height=Math.round(H*DPR);D=Math.max(720,W*.95);CX=W<700?W*.28:W*.36;need=true};
+const ro=new ResizeObserver(resize);ro.observe(sc);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const FILL=[];for(let i=0;i<N;i++)for(let k=0;k<3;k++)FILL.push({u:i+.3+k*.2,w:.12+rnd()*.08,h:.18+rnd()*.14,c:['#ffb3c7','#9ff0e1','#ffd59e','#c9b3ff','#fff0d6','#8fe3ff'][Math.floor(rnd()*6)],palm:rnd()<.6});
+const SKY=Array.from({length:40},()=>({w:30+rnd()*70,h:.08+rnd()*.2}));
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);return `rgb(${Math.min(255,Math.round((n>>16)*f))},${Math.min(255,Math.round((n>>8&255)*f))},${Math.min(255,Math.round((n&255)*f))})`};
+let pos=0,T=0,need=true;
+const GY=()=>H*.74; /* trottoir */
+const palm=(x,y,s)=>{
+  const sw=Math.sin(T*1.2+x*.01)*.06;
+  ctx.strokeStyle='#3a1f3a';ctx.lineWidth=7*s;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+10*s,y-70*s,x+4*s+sw*60,y-130*s);ctx.stroke();
+  ctx.save();ctx.translate(x+4*s+sw*60,y-130*s);
+  for(let k=0;k<7;k++){ctx.save();ctx.rotate(-Math.PI+k*Math.PI/6+sw);ctx.fillStyle='#2a1533';ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(30*s,-14*s,62*s,8*s);ctx.quadraticCurveTo(30*s,0,0,4*s);ctx.fill();ctx.restore()}
+  ctx.restore();
+};
+const deco=(x,w,h,c,sign,big,glow)=>{
+  const g=GY(),top=g-h;
+  ctx.fillStyle=shade(c,.75);ctx.fillRect(x+w*.12,top-h*.1,w*.76,h*.1);ctx.fillRect(x+w*.3,top-h*.18,w*.4,h*.08);
+  if(big){ctx.fillStyle=shade(c,.6);ctx.fillRect(x+w*.47,top-h*.34,w*.06,h*.16)}
+  ctx.fillStyle=c;ctx.fillRect(x,top,w,h);
+  ctx.fillStyle='rgba(255,255,255,.22)';ctx.fillRect(x,top,w*.08,h);
+  ctx.fillStyle=shade(c,.82);for(let y=top+h*.18;y<g-10;y+=h*.16)ctx.fillRect(x,y,w,4);
+  ctx.fillStyle='rgba(40,20,70,.55)';
+  for(let y=top+h*.24;y<g-h*.2;y+=h*.16)for(let xx=x+w*.14;xx<x+w*.86-14;xx+=w*.14)ctx.fillRect(xx,y,Math.max(8,w*.07),h*.07);
+  ctx.fillStyle=shade(c,.55);ctx.fillRect(x+w*.4,g-h*.16,w*.2,h*.16);
+  if(sign){
+    const fs=Math.min(w*.2,big?58:46);
+    ctx.save();ctx.font=`${fs}px Yellowtail, cursive`;ctx.textAlign='center';ctx.textBaseline='middle';
+    const fl=glow&&(Math.sin(T*9)>.97?.4:1);
+    ctx.shadowColor='#ff4fa3';ctx.shadowBlur=glow?22:6;ctx.globalAlpha=fl||1;ctx.fillStyle=glow?'#fff3f9':'#ffd0e6';
+    ctx.fillText(sign,x+w/2,top+h*.12);ctx.restore();
+    ctx.strokeStyle=glow?'#19d3c5':'rgba(25,211,197,.5)';ctx.lineWidth=3;ctx.shadowColor='#19d3c5';ctx.shadowBlur=glow?14:0;ctx.strokeRect(x+5,top+5,w-10,h-10);ctx.shadowBlur=0;
+  }
+};
+const car=(x,y,s,rot)=>{
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.fillStyle='rgba(20,8,35,.35)';ctx.beginPath();ctx.ellipse(0,4,98,10,0,0,7);ctx.fill();
+  const bodyG=ctx.createLinearGradient(0,-50,0,0);bodyG.addColorStop(0,'#ff7cc0');bodyG.addColorStop(1,'#d92c86');
+  ctx.fillStyle=bodyG;ctx.beginPath();ctx.moveTo(-96,-12);ctx.lineTo(-92,-36);ctx.lineTo(-40,-40);ctx.lineTo(-18,-58);ctx.lineTo(6,-58);ctx.lineTo(14,-40);ctx.lineTo(80,-36);ctx.quadraticCurveTo(100,-30,100,-12);ctx.lineTo(100,-6);ctx.lineTo(-96,-6);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(159,240,225,.75)';ctx.beginPath();ctx.moveTo(-14,-56);ctx.lineTo(4,-56);ctx.lineTo(10,-42);ctx.lineTo(-30,-42);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#fff3e0';ctx.fillRect(-92,-26,190,3);
+  ctx.fillStyle='#fff6c2';ctx.fillRect(92,-30,8,7);ctx.fillStyle='#ff3b5c';ctx.fillRect(-96,-30,6,7);
+  ctx.fillStyle='#2a1533';ctx.beginPath();ctx.arc(-30,-50,9,0,7);ctx.fill();ctx.fillStyle='#19d3c5';ctx.fillRect(-28,-53,10,3);
+  [[-58,-4],[60,-4]].forEach(([wx,wy])=>{ctx.fillStyle='#170c26';ctx.beginPath();ctx.arc(wx,wy,18,0,7);ctx.fill();ctx.fillStyle='#c9b3ff';ctx.beginPath();ctx.arc(wx,wy,9,0,7);ctx.fill();
+    ctx.strokeStyle='#170c26';ctx.lineWidth=2.5;for(let k=0;k<4;k++){const a=rot+k*Math.PI/2;ctx.beginPath();ctx.moveTo(wx,wy);ctx.lineTo(wx+Math.cos(a)*9,wy+Math.sin(a)*9);ctx.stroke()}});
+  ctx.restore();
+};
+const draw=()=>{
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  const ox=pos*D,g=GY(),hz=H*.6;
+  const sky=ctx.createLinearGradient(0,0,0,hz);sky.addColorStop(0,'#2b1150');sky.addColorStop(.5,'#b6337a');sky.addColorStop(1,'#ff9a3c');ctx.fillStyle=sky;ctx.fillRect(0,0,W,hz+2);
+  /* soleil rayé */
+  const sr=Math.min(W,H)*.24,sx=W*.66-ox*.02,sy=hz-sr*.15;
+  ctx.save();ctx.beginPath();ctx.arc(sx,sy,sr,0,7);ctx.clip();const sg=ctx.createLinearGradient(0,sy-sr,0,sy+sr);sg.addColorStop(0,'#fff1a8');sg.addColorStop(1,'#ff4fa3');ctx.fillStyle=sg;ctx.fillRect(sx-sr,sy-sr,sr*2,sr*2);
+  ctx.fillStyle='#d24d7f';for(let k=0;k<7;k++){const yy=sy+sr*(.05+k*.13);ctx.fillRect(sx-sr,yy,sr*2,2+k*1.6)}ctx.restore();
+  /* skyline lointaine */
+  ctx.fillStyle='#5a1f5e';let x=-((ox*.3)%2400);let i=0;
+  while(x<W){const s=SKY[i%SKY.length];ctx.fillRect(x,hz-H*s.h,s.w,H*s.h+2);x+=s.w+8;i++}
+  /* mer derrière ? non : chaussée devant */
+  ctx.fillStyle='#3a1f4f';ctx.fillRect(0,hz,W,g-hz);
+  /* bâtiments de remplissage + palmiers */
+  FILL.forEach(f=>{const bx=CX+f.u*D-ox;const w=f.w*D*.6,h=f.h*H;if(bx>W+200||bx+w<-200)return;deco(bx,w,h*.9,shade(f.c,.85),null,false,false);if(f.palm)palm(bx+w+30,g,.8)});
+  /* bâtiments des arrêts */
+  STOP.forEach((s,k)=>{if(k===0)return;const w=Math.min(D*.5,W<700?W*.62:420),h=H*(k===N-1?.5:.4),bx=CX+k*D-ox+ (W<700?-w*.1:60);if(bx>W+50||bx+w<-50)return;
+    const near=Math.abs(pos-k)<.25;deco(bx,w,h,s.col,s.sign[LANG==='en'?1:0],k===N-1,near);palm(bx-20,g,1);palm(bx+w+24,g,.95)});
+  /* trottoir, route, plage, mer */
+  ctx.fillStyle='#e8c9d8';ctx.fillRect(0,g,W,H*.02);
+  ctx.fillStyle='#2a1a3d';ctx.fillRect(0,g+H*.02,W,H*.12);
+  ctx.fillStyle='#ffe28a';const dash=80,off=-(ox%(dash*2));for(let xx=off;xx<W;xx+=dash*2)ctx.fillRect(xx,g+H*.08,dash,4);
+  const by=g+H*.14;ctx.fillStyle='#f6d6a0';ctx.fillRect(0,by,W,H*.05);
+  const sea=ctx.createLinearGradient(0,by+H*.05,0,H);sea.addColorStop(0,'#2fd8d0');sea.addColorStop(1,'#25356e');ctx.fillStyle=sea;ctx.fillRect(0,by+H*.05,W,H);
+  ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=2;for(let k=0;k<3;k++){ctx.beginPath();for(let xx=0;xx<=W;xx+=16)ctx.lineTo(xx,by+H*.065+k*H*.03+Math.sin(xx*.03+T*2+k-ox*.01)*3);ctx.stroke()}
+  /* voiture */
+  const cs=Math.max(.6,Math.min(1.1,W/1300));car(CX,g+H*.07,cs,ox/18);
+  /* teinte */
+  ctx.fillStyle='rgba(255,120,150,.06)';ctx.fillRect(0,0,W,H);
+};
+
+/* ---------- Défilement ---------- */
+const ride=$('ride'),card=$('card'),intro=$('intro'),hint=$('hint');
+ride.style.height=(N*90+10)+'svh';
+const prog=()=>{const r=ride.getBoundingClientRect(),tot=ride.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/tot))};
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const posFrom=p=>{const raw=p*(N-1),i=Math.min(N-1,Math.floor(raw)),f=raw-i,hold=.42;return i+(f<hold?0:ease((f-hold)/(1-hold)))};
+let shown=-2;
+const showCard=k=>{
+  if(k===shown)return;shown=k;
+  intro.classList.toggle('off',k!==0);hint.classList.toggle('off',k!==0);
+  if(k<=0){card.classList.remove('on');}else{const s=STOP[k],i=LANG==='en'?1:0;card.innerHTML=`<div class="pl">${s.pl[i]}</div><h2>${s.h[i]}</h2>${s[LANG]}`;card.classList.add('on')}
+  document.querySelectorAll('#stops button').forEach((b,j)=>b.classList.toggle('on',j===k));
+};
+const onScroll=()=>{const target=posFrom(prog());if(reduce)pos=target;tgt=target;need=true};
+let tgt=0;
+addEventListener('scroll',onScroll,{passive:true});
+const stopY=k=>{const tot=ride.offsetHeight-innerHeight;return ride.offsetTop+tot*(k/(N-1))};
+const renderStops=()=>{$('stops').innerHTML=STOP.map((s,k)=>`<button type="button" data-k="${k}">${s.lab[LANG==='en'?1:0]}</button>`).join('');shown=-2;};
+$('stops').addEventListener('click',e=>{const b=e.target.closest('button');if(b)scrollTo({top:stopY(+b.dataset.k)+2,behavior:reduce?'auto':'smooth'})});
+$('goBtn').addEventListener('click',()=>scrollTo({top:stopY(1)+2,behavior:reduce?'auto':'smooth'}));
+let last=performance.now();
+const loop=now=>{
+  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;T+=dt;
+  const r=ride.getBoundingClientRect();
+  if(r.bottom>0&&r.top<innerHeight){
+    pos+=(tgt-pos)*Math.min(1,dt*6);if(Math.abs(tgt-pos)<.001)pos=tgt;
+    const k=Math.abs(pos-Math.round(pos))<.2?Math.round(pos):-1;showCard(k===-1?(shown===0&&pos<.2?0:-1):k);
+    draw();
+  }
+  requestAnimationFrame(loop);
+};
+
+/* ---------- Contact ---------- */
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);$('ok').textContent=L('Adresse copiée.','Address copied.')}catch(err){$('ok').textContent=L('Copie bloquée ici : ','Copy blocked here: ')+EMAIL}});
+
+/* ---------- Radio (synthé) ---------- */
+const ST=[
+ {n:'Radio Lounes',bpm:100,root:45,arp:[0,7,12,15,19,15,12,7],tk:["Ce soir sur Radio Lounes : un étudiant en BTS SIO cherche un stage de 5 semaines, du 31 mai au 3 juillet 2027.","Tonight on Radio Lounes: a BTS SIO student is looking for a 5-week internship, 31 May to 3 July 2027."]},
+ {n:'Code Wave',bpm:118,root:50,arp:[0,3,7,10,12,10,7,3],tk:["Code Wave : C#, Python, MicroPython et un robot piloté en PWM. Tout est sur github.com/lienu-fr.","Code Wave: C#, Python, MicroPython and a PWM-driven robot. All on github.com/lienu-fr."]}];
+let ac=null,master=null,noise=null,stIx=-1,nextT=0,step=0;
+const mtof=m=>440*2**((m-69)/12);
+const note=(t,f,d,type,g)=>{const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.01);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(master);o.start(t);o.stop(t+d+.05)};
+const kick=t=>{const o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);v.gain.setValueAtTime(.7,t);v.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(v);v.connect(master);o.start(t);o.stop(t+.25)};
+const hat=t=>{const s=ac.createBufferSource(),v=ac.createGain(),f=ac.createBiquadFilter();s.buffer=noise;f.type='highpass';f.frequency.value=7000;v.gain.setValueAtTime(.1,t);v.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(f);f.connect(v);v.connect(master);s.start(t);s.stop(t+.06)};
+const sched=()=>{if(stIx<0||!ac)return;const s=ST[stIx],sp=60/s.bpm/2;
+  while(nextT<ac.currentTime+.2){const k=step%16;note(nextT,mtof(s.root+24+s.arp[step%s.arp.length]),sp*.9,'square',.045);
+    if(k%2===0)note(nextT,mtof(s.root+(k>=8?5:0)),sp*1.8,'sawtooth',.08);if(k%4===0)kick(nextT);if(k%4===2)hat(nextT);
+    if(k===0)[0,4,7].forEach(x=>note(nextT,mtof(s.root+12+x),sp*15,'triangle',.022));nextT+=sp;step++}};
+const setRadio=ix=>{stIx=ix;$('radioBtn').classList.toggle('on',ix>=0);$('radio').classList.toggle('on',ix>=0);
+  if(ix<0){if(master)master.gain.setTargetAtTime(0,ac.currentTime,.05);return}
+  try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=noise.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;setInterval(sched,60)}
+    ac.resume();master.gain.setTargetAtTime(.45,ac.currentTime,.1);nextT=ac.currentTime+.05;step=0}catch(e){}
+  $('radioN').textContent=ST[ix].n;$('radioT').textContent=ST[ix].tk[LANG==='en'?1:0]};
+$('radioBtn').addEventListener('click',()=>setRadio(stIx>=ST.length-1?-1:stIx+1));
+
+/* ---------- CV classique & langue ---------- */
+const cls=$('classic');
+const openCls=()=>{cls.classList.add('on');cls.scrollTop=0;document.body.style.overflow='hidden'};
+const closeCls=()=>{cls.classList.remove('on');document.body.style.overflow=''};
+$('cvBtn').addEventListener('click',openCls);
+$('printBtn').addEventListener('click',()=>{
+  $('phint').textContent=L("Si la fenêtre d'impression ne s'ouvre pas, ouvrez le portfolio depuis son adresse web (GitHub Pages) : l'aperçu de Claude bloque l'impression.","If the print dialog does not open, open the portfolio from its web address (GitHub Pages): the Claude preview blocks printing.");
+  try{window.print()}catch(e){}
+});$('cvBtn2').addEventListener('click',openCls);$('clClose').addEventListener('click',closeCls);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCls()});
+const setLang=l=>{LANG=l;document.documentElement.lang=l;try{localStorage.setItem('lounes-lang',l)}catch(e){}renderStops();if(stIx>=0)$('radioT').textContent=ST[stIx].tk[l==='en'?1:0];need=true};
+$('langBtn').addEventListener('click',()=>setLang(LANG==='en'?'fr':'en'));
+
+resize();setLang(LANG);onScroll();pos=tgt;
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
